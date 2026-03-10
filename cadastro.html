@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+
+<html lang="pt-br">
+
+<head>
+    
+        <meta charset="UTF-8">
+        
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+      
+<meta charset="UTF-8">
+<title>Cadastro de Aluno</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <button onclick="window.location='index.html'">
+        Início
+        </button>
+        
+        <button onclick="window.location='pesquisa.html'">
+        Pesquisar alunos
+        </button>
+        
+        <button onclick="window.location='cadastro.html'">
+        Cadastrar aluno
+        </button>
+        
+        <button onclick="window.location='impressao.html'">
+        Impressão
+        </button>
+        
+        </div>
+
+<div class="container">
+
+<h1>Cadastro de Aluno</h1>
+
+<h3>Foto do aluno</h3>
+<input type="file" id="foto" accept="image/*">
+
+<br><br>
+
+<input id="nome" placeholder="Nome do aluno">
+
+<input id="ra" placeholder="RA">
+
+<h3>Série</h3>
+
+<select id="serieNumero">
+<option value="">Ano</option>
+<option value="6">6°</option>
+<option value="7">7°</option>
+<option value="8">8°</option>
+<option value="9">9°</option>
+<option value="1">1° Médio</option>
+<option value="2">2° Médio</option>
+<option value="3">3° Médio</option>
+</select>
+
+<select id="serieLetra">
+<option value="">Turma</option>
+<option>A</option>
+<option>B</option>
+<option>C</option>
+<option>D</option>
+<option>E</option>
+</select>
+
+<h3>Responsáveis</h3>
+
+<input id="resp1" placeholder="Responsável 1">
+<input id="tel1" placeholder="Telefone">
+
+<input id="resp2" placeholder="Responsável 2">
+<input id="tel2" placeholder="Telefone">
+
+<input id="resp3" placeholder="Responsável 3">
+<input id="tel3" placeholder="Telefone">
+
+<input id="resp4" placeholder="Responsável 4">
+<input id="tel4" placeholder="Telefone">
+
+<h3>Observações</h3>
+
+<textarea id="obs" placeholder="Observações"></textarea>
+
+<br><br>
+
+<button onclick="salvarAluno()" class="btn-entrar">
+Salvar aluno
+</button>
+
+</div>
+
+<script type="module" src="firebase.js"></script>
+
+<script>
+
+function salvarAluno(){
+
+const arquivo = document.getElementById("foto").files[0];
+
+if(!arquivo){
+alert("Selecione uma foto");
+return;
+}
+
+const leitor = new FileReader();
+
+leitor.onload = function(event){
+
+const img = new Image();
+img.src = event.target.result;
+
+img.onload = function(){
+
+const canvas = document.createElement("canvas");
+const ctx = canvas.getContext("2d");
+
+const larguraMax = 600;
+
+let largura = img.width;
+let altura = img.height;
+
+if(largura > larguraMax){
+altura = altura * (larguraMax / largura);
+largura = larguraMax;
+}
+
+canvas.width = largura;
+canvas.height = altura;
+
+ctx.drawImage(img,0,0,largura,altura);
+
+const fotoBase64 = canvas.toDataURL("image/jpeg",0.7);
+
+const dados = {
+
+nome: document.getElementById("nome").value,
+ra: document.getElementById("ra").value,
+
+serieNumero: document.getElementById("serieNumero").value,
+serieLetra: document.getElementById("serieLetra").value,
+
+resp1: document.getElementById("resp1").value,
+tel1: document.getElementById("tel1").value,
+
+resp2: document.getElementById("resp2").value,
+tel2: document.getElementById("tel2").value,
+
+resp3: document.getElementById("resp3").value,
+tel3: document.getElementById("tel3").value,
+
+resp4: document.getElementById("resp4").value,
+tel4: document.getElementById("tel4").value,
+
+observacoes: document.getElementById("obs").value,
+
+foto: fotoBase64
+
+};
+
+window.cadastrarAluno(dados);
+
+}
+
+}
+
+leitor.readAsDataURL(arquivo);
+
+}
+
+</script>
+<center>By Jorge La Grassi</center>
+</body>
+</html>

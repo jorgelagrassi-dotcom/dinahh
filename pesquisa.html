@@ -73,7 +73,7 @@ onkeyup="buscarPorNome()"
 
 <br><br>
 
-<button onclick="buscarPorSerie()">Buscar série</button>
+<button onclick="buscarPorSerie()" class="btn-confirm">Buscar série</button>
 
 <br><br>
 
@@ -115,21 +115,19 @@ if(aluno.nome.toLowerCase().includes(texto)){
 html += `
 <div class="impressaoCard">
 
-<img src="${aluno.foto}">
+    <img src="${aluno.foto}">
 
-<div class="dadosAluno">
+    <div class="dadosAluno">
+        <strong>${aluno.nome}</strong><br>
+        Série: ${aluno.serieNumero}° ${aluno.serieLetra}<br>
+        RA: ${aluno.ra}
 
-<strong>${aluno.nome}</strong><br>
-Série: ${aluno.serieNumero}° ${aluno.serieLetra}<br>
-RA: ${aluno.ra}
+        <br>
+        <button onclick="verFicha('${doc.id}')" class="btn-entrar">
+        Ver ficha completa
+        </button>
 
-<br><br>
-
-<button onclick="verFicha('${doc.id}')">
-Ver ficha completa
-</button>
-
-</div>
+    </div>
 
 </div>
 `;
@@ -198,7 +196,7 @@ window.location = "ficha.html?id=" + id;
 
 </script>
 
-<center>By Jorge La Grassi</center>
+<div class="credito">By Jorge La Grassi</div>
 
 </body>
 </html>

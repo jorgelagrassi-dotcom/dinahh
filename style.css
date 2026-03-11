@@ -46,12 +46,13 @@ body{
     h1{
     text-align:center;
     color:#1e293b;
-    margin-bottom:30px;
+    margin-top:0;
+    margin-bottom:20px;
     }
     
     h3{
     color:#334155;
-    margin-top:20px;
+   
     }
     
     /* INPUTS */
@@ -87,6 +88,11 @@ body{
     background:#16a34a;
     color:white;
     }
+
+    .btn-confirm{
+        background:#968de2;
+        color:rgb(39, 37, 37);
+        }
     
     .btnExcluir{
     background:#dc2626;
@@ -120,7 +126,7 @@ body{
     
     .cardAluno img{
     width:100%;
-    height:220px;
+    height:250px;
     object-fit:cover;
     border-radius:6px;
     margin-bottom:10px;
@@ -300,3 +306,88 @@ body{
     }
     
     }
+
+    .campoSerie{
+        display:flex;
+        gap:10px;
+        }
+        
+        .campoSerie input:first-child{
+        width:60px;
+        }
+        
+        .campoSerie input:last-child{
+        width:60px;
+        text-align:center;
+        }
+
+        .campoSerie input{
+            text-align:center;
+            font-weight:bold;
+            }
+
+
+            .linhaResponsavel{
+                display:flex;
+                gap:10px;
+                align-items:center;
+                margin-bottom:10px;
+                }
+                
+                .linhaResponsavel input:first-child{
+                flex:1;
+                }
+                
+                .campoTelefone{
+                width:150px;
+                flex:none;
+                text-align:center;
+                }
+
+                .camporesp{
+                    width:450px;
+                    flex:none;
+                    text-align:center;
+                    }
+                
+                    .iconeWhats{
+                        width:28px;
+                        height:28px;
+                        cursor:pointer;
+                        }
+
+                        .layoutFicha{
+                            display:flex;
+                            gap:30px;
+                            align-items:flex-start;
+                            margin-bottom:20px;
+                            }
+                            
+                            .fotoAluno{
+                            flex:0 0 200px;
+                            }
+                            
+                            .fotoFicha{
+                            width:200px;
+                            border-radius:10px;
+                            }
+                            
+                            .dadosAluno{
+                            flex:1;
+                            }
+                            
+                            @media (max-width:768px){
+
+                                .layoutFicha{
+                                flex-direction:column;
+                                align-items:center;
+                                }
+                                
+                                }
+                                
+                                .credito{
+                                font-size:12px;
+                                color:#777;
+                                text-align:center;
+                                margin-top:20px;
+                                }

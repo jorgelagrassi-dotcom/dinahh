@@ -3,36 +3,23 @@
 <html lang="pt-br">
 
 <head>
-    <meta charset="UTF-8">
-        
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Ficha do Aluno</title>
 
 <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
 
-    <div class="navbar">
+<div class="navbar">
 
-        <button onclick="window.location='index.html'">
-        Início
-        </button>
-        
-        <button onclick="window.location='pesquisa.html'">
-        Pesquisar alunos
-        </button>
-        
-        <button onclick="window.location='cadastro.html'">
-        Cadastrar aluno
-        </button>
-        
-        <button onclick="window.location='impressao.html'">
-        Impressão
-        </button>
-        
-        </div>
+<button onclick="window.location='index.html'">Início</button> <button onclick="window.location='pesquisa.html'">Pesquisar alunos</button> <button onclick="window.location='cadastro.html'">Cadastrar aluno</button> <button onclick="window.location='impressao.html'">Impressão</button>
+
+</div>
 
 <div class="container">
 
@@ -83,46 +70,85 @@ const aluno = docSnap.data();
 
 let html = `
 
-<img src="${aluno.foto}" class="fotoFicha"><br>
+<div class="layoutFicha">
+
+<div class="fotoAluno">
+<img src="${aluno.foto}" class="fotoFicha">
+</div>
+
+<div class="dadosAluno">
 
 <strong>Nome</strong><br>
-<input id="nome" value="${aluno.nome}"><br><br>
+<input id="nome" value="${aluno.nome}">
 
 <strong>RA</strong><br>
-<input id="ra" value="${aluno.ra}"><br><br>
+<input id="ra" value="${aluno.ra}">
 
-<strong>Série</strong><br>
+<strong>Série</strong>
+<div class="campoSerie">
 <input id="serieNumero" value="${aluno.serieNumero}">
 <input id="serieLetra" value="${aluno.serieLetra}">
-<br><br>
+</div>
+
+</div>
+
+</div>
+
+<br>
 
 <strong>Responsável 1</strong><br>
+
+<div class="linhaResponsavel">
+
 <input id="resp1" value="${aluno.resp1}">
-<input id="tel1" value="${aluno.tel1}">
-<br>
-<button onclick="abrirWhatsapp('${aluno.tel1}')">WhatsApp</button>
-<br><br>
+<input id="tel1" value="${aluno.tel1}" oninput="mascaraTelefone(this)" class="campoTelefone">
+
+<img src="whatsapp.png"
+class="iconeWhats"
+onclick="abrirWhatsapp(document.getElementById('tel1').value, document.getElementById('nome').value)">
+
+</div>
 
 <strong>Responsável 2</strong><br>
+
+<div class="linhaResponsavel">
+
 <input id="resp2" value="${aluno.resp2}">
-<input id="tel2" value="${aluno.tel2}">
-<br>
-<button onclick="abrirWhatsapp('${aluno.tel2}')">WhatsApp</button>
-<br><br>
+<input id="tel2" value="${aluno.tel2}" oninput="mascaraTelefone(this)" class="campoTelefone">
+
+<img src="whatsapp.png"
+class="iconeWhats"
+onclick="abrirWhatsapp(document.getElementById('tel2').value, document.getElementById('nome').value)">
+
+</div>
 
 <strong>Responsável 3</strong><br>
+
+<div class="linhaResponsavel">
+
 <input id="resp3" value="${aluno.resp3}">
-<input id="tel3" value="${aluno.tel3}">
-<br>
-<button onclick="abrirWhatsapp('${aluno.tel3}')">WhatsApp</button>
-<br><br>
+<input id="tel3" value="${aluno.tel3}" oninput="mascaraTelefone(this)" class="campoTelefone">
+
+<img src="whatsapp.png"
+class="iconeWhats"
+onclick="abrirWhatsapp(document.getElementById('tel3').value, document.getElementById('nome').value)">
+
+</div>
 
 <strong>Responsável 4</strong><br>
+
+<div class="linhaResponsavel">
+
 <input id="resp4" value="${aluno.resp4}">
-<input id="tel4" value="${aluno.tel4}">
+<input id="tel4" value="${aluno.tel4}" oninput="mascaraTelefone(this)" class="campoTelefone">
+
+<img src="whatsapp.png"
+class="iconeWhats"
+onclick="abrirWhatsapp(document.getElementById('tel4').value, document.getElementById('nome').value)">
+
+</div>
+
 <br>
-<button onclick="abrirWhatsapp('${aluno.tel4}')">WhatsApp</button>
-<br><br>
 
 <strong>Observações</strong><br>
 <textarea id="obs">${aluno.observacoes}</textarea>
@@ -190,20 +216,45 @@ carregarAluno();
 
 <script>
 
-function abrirWhatsapp(numero){
+/* MÁSCARA TELEFONE */
 
-if(!numero){
+function mascaraTelefone(input){
+
+let valor = input.value.replace(/\D/g,'');
+
+if(valor.length > 11){
+valor = valor.slice(0,11);
+}
+
+valor = valor.replace(/^(\d{2})(\d)/g,"($1) $2");
+valor = valor.replace(/(\d{5})(\d)/,"$1-$2");
+
+input.value = valor;
+
+}
+
+/* WHATSAPP */
+
+function abrirWhatsapp(numero,nome){
+
+numero = numero.replace(/\D/g,'');
+
+if(numero === ""){
 alert("Telefone não cadastrado");
 return;
 }
 
-numero = numero.replace(/\D/g,'');
+let mensagem = "Olá, aqui é da Escola Dinah de Moraes e Seixas, estamos entrando em contato sobre o Aluno(a) " + nome;
 
-window.open("https://wa.me/55"+numero,"_blank");
+mensagem = encodeURIComponent(mensagem);
+
+window.open("https://wa.me/55"+numero+"?text="+mensagem,"_blank");
 
 }
 
 </script>
-<center>By Jorge La Grassi</center>
+
+<div class="credito">By Jorge La Grassi</div>
+
 </body>
 </html>

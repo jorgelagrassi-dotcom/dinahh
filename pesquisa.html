@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-
 <html lang="pt-br">
 
 <head>
-    <meta charset="UTF-8">
-        
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Pesquisa de Alunos</title>
 
 <link rel="stylesheet" href="style.css">
@@ -15,25 +14,25 @@
 
 <body>
 
-    <div class="navbar">
+<div class="navbar">
 
-        <button onclick="window.location='index.html'">
-        Início
-        </button>
-        
-        <button onclick="window.location='pesquisa.html'">
-        Pesquisar alunos
-        </button>
-        
-        <button onclick="window.location='cadastro.html'">
-        Cadastrar aluno
-        </button>
-        
-        <button onclick="window.location='impressao.html'">
-        Impressão
-        </button>
-        
-        </div>
+<button onclick="window.location='index.html'">
+Início
+</button>
+
+<button onclick="window.location='pesquisa.html'">
+Pesquisar alunos
+</button>
+
+<button onclick="window.location='cadastro.html'">
+Cadastrar aluno
+</button>
+
+<button onclick="window.location='impressao.html'">
+Impressão
+</button>
+
+</div>
 
 <div class="container">
 
@@ -46,7 +45,6 @@ type="text"
 id="buscaNome"
 placeholder="Digite o nome do aluno"
 onkeyup="buscarPorNome()"
-
 >
 
 <br><br>
@@ -89,12 +87,12 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAKFNE4ZOrrvM4PGf_72CcUxSkfPs-0cQk",
-  authDomain: "alunos-escola-35433.firebaseapp.com",
-  projectId: "alunos-escola-35433",
-  storageBucket: "alunos-escola-35433.firebasestorage.app",
-  messagingSenderId: "682522156619",
-  appId: "1:682522156619:web:7f0be7ecd5edbf1819f7ce"
+apiKey: "AIzaSyAKFNE4ZOrrvM4PGf_72CcUxSkfPs-0cQk",
+authDomain: "alunos-escola-35433.firebaseapp.com",
+projectId: "alunos-escola-35433",
+storageBucket: "alunos-escola-35433.firebasestorage.app",
+messagingSenderId: "682522156619",
+appId: "1:682522156619:web:7f0be7ecd5edbf1819f7ce"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -114,18 +112,24 @@ const aluno = doc.data();
 
 if(aluno.nome.toLowerCase().includes(texto)){
 
-    html += `
-<div class="cardAluno">
+html += `
+<div class="impressaoCard">
 
 <img src="${aluno.foto}">
 
-<strong>${aluno.nome}</strong>
-<br>
-<span class="serieAluno">${aluno.serieNumero}° ${aluno.serieLetra}</span>
+<div class="dadosAluno">
+
+<strong>${aluno.nome}</strong><br>
+Série: ${aluno.serieNumero}° ${aluno.serieLetra}<br>
+RA: ${aluno.ra}
+
+<br><br>
 
 <button onclick="verFicha('${doc.id}')">
-Ver ficha
+Ver ficha completa
 </button>
+
+</div>
 
 </div>
 `;
@@ -153,18 +157,24 @@ const aluno = doc.data();
 
 if(aluno.serieNumero == numero && aluno.serieLetra == letra){
 
-    html += `
-<div class="cardAluno">
+html += `
+<div class="impressaoCard">
 
 <img src="${aluno.foto}">
 
-<strong>${aluno.nome}</strong>
-<br>
-<span class="serieAluno">${aluno.serieNumero}° ${aluno.serieLetra}</span>
+<div class="dadosAluno">
+
+<strong>${aluno.nome}</strong><br>
+Série: ${aluno.serieNumero}° ${aluno.serieLetra}<br>
+RA: ${aluno.ra}
+
+<br><br>
 
 <button onclick="verFicha('${doc.id}')">
-Ver ficha
+Ver ficha completa
 </button>
+
+</div>
 
 </div>
 `;
@@ -187,6 +197,8 @@ window.location = "ficha.html?id=" + id;
 }
 
 </script>
+
 <center>By Jorge La Grassi</center>
+
 </body>
 </html>
